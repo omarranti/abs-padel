@@ -1,65 +1,56 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { Button } from "@/components/ui/Button";
 
-export default function Home() {
+const features = [
+  { t: "Real availability", d: "Live court inventory across Dubai. No stale slots, no double-booking." },
+  { t: "Transparent split-pay", d: "Share a court with up to 3 partners. Everyone sees their exact share." },
+  { t: "A real national ranking", d: "Earn points in tournaments. Your best 52 weeks count. No fake numbers." },
+];
+
+export default function Landing() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="relative mx-auto min-h-dvh max-w-6xl px-5 py-6">
+      <header className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/15 font-[family-name:var(--font-display)] text-sm font-bold text-teal">AP</span>
+          <span className="font-[family-name:var(--font-display)] font-semibold">ABS Padel</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <Link href="/home"><Button size="sm" variant="secondary">Enter app</Button></Link>
+      </header>
+
+      <section className="relative flex flex-col items-center justify-center py-20 text-center md:py-28">
+        <div className="pointer-events-none absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-teal/15 blur-[120px]" />
+        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-4 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-teal animate-[floodlight_2.7s_ease-in-out_infinite]" /> Now live across Dubai
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl font-[family-name:var(--font-display)] text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl"
+        >
+          The home of <span className="text-teal">padel</span> in Dubai.
+        </motion.h1>
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-6 max-w-xl text-lg text-muted">
+          Book a court, find a match at your level, and climb the national ranking. One app, built for the way Dubai plays.
+        </motion.p>
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mt-9 flex gap-3">
+          <Link href="/home"><Button size="lg">Open ABS Padel</Button></Link>
+          <Link href="/courts"><Button size="lg" variant="secondary">Find a court</Button></Link>
+        </motion.div>
+      </section>
+
+      <section className="grid gap-4 pb-20 md:grid-cols-3">
+        {features.map((f, i) => (
+          <motion.div key={f.t} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="rounded-2xl card-surface p-6">
+            <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-teal/12 text-teal">{["⚡", "💸", "🏆"][i]}</div>
+            <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold">{f.t}</h3>
+            <p className="mt-1 text-sm text-muted">{f.d}</p>
+          </motion.div>
+        ))}
+      </section>
+
+      <footer className="border-t border-line/60 py-8 text-center text-xs text-faint">ABS Padel · Dubai, UAE · Prototype</footer>
+    </main>
   );
 }

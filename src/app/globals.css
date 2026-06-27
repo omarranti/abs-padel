@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   ABS PADEL — "Glass Court / Floodlit" design system
+   Night-court near-black, floodlight teal, court blue,
+   restrained gold for rank/winner moments.
+   ============================================================ */
+
+@theme {
+  /* color tokens -> generate bg-*, text-*, border-* utilities */
+  --color-bg: #0a0e12;
+  --color-bg-2: #0d1218;
+  --color-surface: #121922;
+  --color-surface-2: #161f2a;
+  --color-line: #233042;
+  --color-teal: #16e0c8;
+  --color-teal-dim: #0f9e8e;
+  --color-blue: #2f6bff;
+  --color-gold: #c8a862;
+  --color-text: #f2f5f7;
+  --color-muted: #8a97a6;
+  --color-faint: #5b6677;
+  --color-success: #3ddc97;
+  --color-danger: #ff5c7a;
+  --color-warning: #ffb84d;
+
+  /* rank-level accent colors */
+  --color-rank-open: #8a97a6;
+  --color-rank-d: #6fb1ff;
+  --color-rank-c: #16e0c8;
+  --color-rank-b: #b07bff;
+  --color-rank-a: #c8a862;
+
+  /* radii -> rounded-* */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  /* fonts */
+  --font-display: var(--font-display-face), "Geist", system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-arabic: var(--font-arabic-face), var(--font-geist-sans), sans-serif;
+
+  /* easing */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* motion-driven keyframes -> animate-* */
+  --animate-floodlight: floodlight 2.7s ease-in-out infinite;
+  --animate-rank-glow: rank-glow 1.2s var(--ease-out-expo);
+  --animate-fade-up: fade-up 0.45s var(--ease-out-expo) both;
+  --animate-shimmer: shimmer 1.8s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes floodlight {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes rank-glow {
+  0% { box-shadow: 0 0 0 0 rgba(22, 224, 200, 0.55); }
+  100% { box-shadow: 0 0 0 20px rgba(22, 224, 200, 0); }
+}
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:root { color-scheme: dark; }
+
+html { background: var(--color-bg); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(47, 107, 255, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(22, 224, 200, 0.06), transparent 55%),
+    var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+[dir="rtl"] body { font-family: var(--font-arabic); }
+
+/* glass surface */
+@utility glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@utility card-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
