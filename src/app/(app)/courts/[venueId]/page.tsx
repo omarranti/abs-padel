@@ -35,6 +35,7 @@ export default function VenuePage() {
   const [splitWith, setSplitWith] = useState<string[]>([]);
   const [booking, setBooking] = useState<Booking | null>(null);
   const [loading, setLoading] = useState(false);
+  const [pay, setPay] = useState<"applepay" | "card" | "tabby" | "tamara">("applepay");
 
   const refresh = () => setSlots(repo.venues.slots(venueId, day));
   useEffect(() => { refresh(); /* eslint-disable-next-line */ }, [venueId, day]);
@@ -131,10 +132,32 @@ export default function VenuePage() {
               <span className="font-[family-name:var(--font-display)] text-lg font-semibold text-teal tabular">{formatAED(yourShare, locale)}</span>
             </div>
 
+            <div>
+              <p className="mb-2 text-xs font-medium text-muted">Pay with</p>
+              <div className="grid grid-cols-4 gap-2">
+                {([
+                  { k: "applepay", label: " Pay" },
+                  { k: "card", label: "Card" },
+                  { k: "tabby", label: "tabby" },
+                  { k: "tamara", label: "tamara" },
+                ] as const).map((m) => (
+                  <button
+                    key={m.k}
+                    onClick={() => setPay(m.k)}
+                    className={`rounded-lg py-2 text-xs font-medium transition-all ${pay === m.k ? "bg-teal/12 text-teal ring-1 ring-teal/50" : "card-surface text-muted"}`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              {(pay === "tabby" || pay === "tamara") && (
+                <p className="mt-2 text-center text-[11px] text-teal">4 interest-free payments of {formatAED(Math.round(yourShare / 4), locale)}</p>
+              )}
+            </div>
             <Button full size="lg" onClick={confirm} disabled={loading}>
               {loading ? "Securing court…" : `${t("common.confirm")} · ${formatAED(yourShare, locale)}`}
             </Button>
-            <p className="text-center text-[11px] text-faint">Apple Pay · Google Pay · Card — secured by Stripe</p>
+            <p className="text-center text-[11px] text-faint">Apple Pay · Google Pay · Card · Tabby · Tamara — secured by Stripe</p>
           </div>
         ) : null}
       </Sheet>
