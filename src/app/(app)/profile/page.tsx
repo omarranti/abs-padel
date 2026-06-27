@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { repo } from "@/lib/data";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Eyebrow } from "@/components/ui/Card";
@@ -69,6 +70,15 @@ export default function ProfilePage() {
           <p className="text-xs text-muted">{you.peerRatingCount} matches rated</p>
         </div>
       </div>
+
+      <Link href="/analytics" className="mb-6 flex items-center gap-4 rounded-2xl glass p-4 transition-colors hover:border-teal/30">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal/15 text-xl">🎥</span>
+        <div className="flex-1">
+          <p className="font-medium">AI Performance <span className="ms-1 rounded-full bg-teal/15 px-2 py-0.5 text-[10px] text-teal align-middle">preview</span></p>
+          <p className="text-sm text-muted">Shot analysis, heatmaps and drills from your recorded matches.</p>
+        </div>
+        <span className="text-teal">→</span>
+      </Link>
 
       <div className="mb-3 inline-flex rounded-full bg-white/5 p-1 text-sm">
         {(["tournaments", "matches"] as const).map((tb) => (

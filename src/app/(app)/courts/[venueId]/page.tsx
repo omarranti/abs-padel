@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { QRTicket } from "@/components/domain/QRTicket";
 import { Avatar } from "@/components/ui/Misc";
 import { formatAED, formatGulfDate, formatGulfTime } from "@/lib/format";
+import { nextPrayer, prayerName } from "@/lib/prayer";
 import { useT } from "@/stores/locale";
 import { useToast } from "@/stores/toast";
 import { YOU_ID, players } from "@/lib/data/seed/players";
@@ -36,6 +37,7 @@ export default function VenuePage() {
   const [booking, setBooking] = useState<Booking | null>(null);
   const [loading, setLoading] = useState(false);
   const [pay, setPay] = useState<"applepay" | "card" | "tabby" | "tamara">("applepay");
+  const [avoidPrayer, setAvoidPrayer] = useState(false);
 
   const refresh = () => setSlots(repo.venues.slots(venueId, day));
   useEffect(() => { refresh(); /* eslint-disable-next-line */ }, [venueId, day]);
@@ -91,7 +93,20 @@ export default function VenuePage() {
         ))}
       </div>
 
-      <SlotGrid venue={venue} slots={slots} onSelect={setSelected} />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs text-muted">
+          🕌 Next: {prayerName(nextPrayer(), locale)} {nextPrayer().time}
+        </span>
+        <button
+          onClick={() => setAvoidPrayer((v) => !v)}
+          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${avoidPrayer ? "bg-teal/12 text-teal ring-1 ring-teal/50" : "card-surface text-muted"}`}
+        >
+          <span className={`h-3.5 w-3.5 rounded-full border ${avoidPrayer ? "border-teal bg-teal" : "border-faint"}`} />
+          Avoid prayer times
+        </button>
+      </div>
+
+      <SlotGrid venue={venue} slots={slots} onSelect={setSelected} avoidPrayer={avoidPrayer} />
 
       <Sheet open={!!selected} onClose={closeSheet} title={booking ? undefined : "Confirm your court"}>
         {booking ? (

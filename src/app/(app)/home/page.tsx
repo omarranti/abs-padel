@@ -5,6 +5,7 @@ import { MatchCard } from "@/components/domain/MatchCard";
 import { Eyebrow } from "@/components/ui/Card";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { rankToLevel07 } from "@/lib/domain/types";
+import { hijriDate, nextPrayer, prayerName } from "@/lib/prayer";
 import { Avatar } from "@/components/ui/Misc";
 import { formatGulfDate, formatGulfTime } from "@/lib/format";
 import { useT } from "@/stores/locale";
@@ -39,6 +40,7 @@ export default function HomePage() {
           <Eyebrow>{t("home.greeting")}</Eyebrow>
           <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">{you.name} 👋</h1>
           <p className="mt-2 text-sm text-muted tabular">UAE #{yourPos} · {you.rankingPoints.toLocaleString()} pts · ready to play</p>
+          <p className="mt-1 text-xs text-faint">{hijriDate(locale)} · 🕌 {prayerName(nextPrayer(), locale)} {nextPrayer().time}</p>
         </div>
       </div>
 
