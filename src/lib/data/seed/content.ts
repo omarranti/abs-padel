@@ -1,6 +1,6 @@
 import type {
   Booking, OpenMatch, Tournament, BracketMatch, RankingHistoryRow,
-  ChatRoom, ChatMessage, AppNotification, Coach, LoyaltyAccount,
+  ChatRoom, ChatMessage, AppNotification, Coach, LoyaltyAccount, MatchResult,
 } from "@/lib/domain/types";
 import { dubaiISO, weeksAgoISO, plus52Weeks } from "./time";
 import { YOU_ID } from "./players";
@@ -115,3 +115,15 @@ export const seedLoyalty: LoyaltyAccount = {
     { id: "l5", label: "Referred a friend", points: 200, at: weeksAgoISO(3) },
   ],
 };
+
+// Two-sided result confirmations. Two await YOU; one you submitted (awaiting other); plus history.
+export const seedResults: MatchResult[] = [
+  { id: "res1", context: "Open match · Business Bay", submittedBy: "p4", confirmerId: YOU_ID, partnerId: "p10", opponentIds: ["p4", "p7"], winnerSide: "confirmer", score: "6-4 6-3", status: "pending", submittedAt: hoursAgo(2), confirmsAt: hoursFromNow(22) },
+  { id: "res2", context: "Open match · Dubai Marina", submittedBy: "p6", confirmerId: YOU_ID, partnerId: "p12", opponentIds: ["p6", "p8"], winnerSide: "submitter", score: "7-5 6-4", status: "pending", submittedAt: hoursAgo(5), confirmsAt: hoursFromNow(19) },
+  { id: "res3", context: "Open match · JLT", submittedBy: YOU_ID, confirmerId: "p2", partnerId: "p13", opponentIds: ["p2", "p3"], winnerSide: "submitter", score: "6-2 6-4", status: "pending", submittedAt: hoursAgo(1), confirmsAt: hoursFromNow(23) },
+  { id: "res4", context: "Open match · Sports City", submittedBy: "p9", confirmerId: YOU_ID, opponentIds: ["p9"], winnerSide: "confirmer", score: "6-3 6-2", status: "confirmed", submittedAt: weeksAgoISO(0.3), confirmsAt: weeksAgoISO(0.2) },
+  { id: "res5", context: "Open match · Al Quoz", submittedBy: "p11", confirmerId: YOU_ID, opponentIds: ["p11"], winnerSide: "submitter", score: "7-6 7-5", status: "auto", submittedAt: weeksAgoISO(0.6), confirmsAt: weeksAgoISO(0.5) },
+];
+
+function hoursAgo(h: number) { return new Date(Date.now() - h * 3600000).toISOString(); }
+function hoursFromNow(h: number) { return new Date(Date.now() + h * 3600000).toISOString(); }

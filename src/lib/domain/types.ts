@@ -221,6 +221,23 @@ export interface LoyaltyAccount {
   history: { id: ID; label: string; points: number; at: ISODate }[];
 }
 
+export type ResultStatus = "pending" | "confirmed" | "disputed" | "auto";
+
+/** A match result awaiting two-sided confirmation (anti-sandbag integrity layer). */
+export interface MatchResult {
+  id: ID;
+  context: string; // e.g. "Open match · Business Bay"
+  submittedBy: ID;
+  confirmerId: ID; // the player who must confirm
+  partnerId?: ID;
+  opponentIds: ID[];
+  winnerSide: "submitter" | "confirmer";
+  score: string; // e.g. "6-4 6-3"
+  status: ResultStatus;
+  submittedAt: ISODate;
+  confirmsAt: ISODate; // auto-confirms at this time if not actioned
+}
+
 export interface Session {
   player: Player;
   role: Role;

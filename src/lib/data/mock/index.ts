@@ -215,7 +215,72 @@ export function createMockRepository(): PadelRepository {
     },
 
     loyalty: { get: () => clone(seedLoyalty) },
+
+    results: {
+      pendingFor: (userId) => {
+        autoResolveDue();
+        return clone(mockDb.results.filter((r) => r.confirmerId === userId && r.status === "pending"));
+      },
+      submittedBy: (userId) => clone(mockDb.results.filter((r) => r.submittedBy === userId && r.status === "pending")),
+      history: (userId) => {
+        autoResolveDue();
+        return clone(
+          mockDb.results
+            .filter((r) => (r.confirmerId === userId || r.submittedBy === userId) && r.status !== "pending")
+            .sort((a, b) => +new Date(b.submittedAt) - +new Date(a.submittedAt)),
+        );
+      },
+      async confirm(id) {
+        await sleep(150);
+        const r = mockDb.results.find((x) => x.id === id);
+        if (!r) return err("Result not found");
+        r.status = "confirmed";
+        applyResultToRatings(r);
+        return ok(clone(r));
+      },
+      async dispute(id) {
+        await sleep(150);
+        const r = mockDb.results.find((x) => x.id === id);
+        if (!r) return err("Result not found");
+        r.status = "disputed";
+        return ok(clone(r));
+      },
+      async submit({ confirmerId, winnerSide, score, context }) {
+        await sleep();
+        const me = mockDb.session?.player.id ?? YOU_ID;
+        const result = {
+          id: "res" + Math.floor(performance.now()).toString(36),
+          context, submittedBy: me, confirmerId, opponentIds: [confirmerId],
+          winnerSide, score, status: "pending" as const,
+          submittedAt: new Date().toISOString(),
+          confirmsAt: new Date(Date.now() + 24 * 3600000).toISOString(),
+        };
+        mockDb.results.push(result);
+        return ok(clone(result));
+      },
+    },
   };
+}
+
+function autoResolveDue() {
+  const now = Date.now();
+  for (const r of mockDb.results) {
+    if (r.status === "pending" && new Date(r.confirmsAt).getTime() <= now) {
+      r.status = "auto";
+      applyResultToRatings(r);
+    }
+  }
+}
+
+/** Confirmed results raise reliability (more rated matches) and nudge peer rating. */
+function applyResultToRatings(r: { confirmerId: string; submittedBy: string; winnerSide: string }) {
+  for (const id of [r.confirmerId, r.submittedBy]) {
+    const p = mockDb.players.find((x) => x.id === id);
+    if (p) p.peerRatingCount += 1;
+  }
+  const winnerId = r.winnerSide === "confirmer" ? r.confirmerId : r.submittedBy;
+  const w = mockDb.players.find((x) => x.id === winnerId);
+  if (w) w.peerRating = Math.min(5, Math.round((w.peerRating + 0.02) * 100) / 100);
 }
 
 function rankMult(level: string): number {

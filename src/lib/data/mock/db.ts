@@ -1,9 +1,9 @@
 import type {
   Booking, ChatMessage, ChatRoom, OpenMatch, Player, RankingHistoryRow,
-  Tournament, AppNotification, Session,
+  Tournament, AppNotification, Session, MatchResult,
 } from "@/lib/domain/types";
 import { players } from "@/lib/data/seed/players";
-import { seedBookings, seedMatches, seedTournaments, seedRankingHistory, seedRooms, seedMessages, seedNotifications } from "@/lib/data/seed/content";
+import { seedBookings, seedMatches, seedTournaments, seedRankingHistory, seedRooms, seedMessages, seedNotifications, seedResults } from "@/lib/data/seed/content";
 
 export interface MockDb {
   session: Session | null;
@@ -15,6 +15,7 @@ export interface MockDb {
   rooms: ChatRoom[];
   messages: Record<string, ChatMessage[]>;
   notifications: AppNotification[];
+  results: MatchResult[];
 }
 
 /**
@@ -33,6 +34,7 @@ function build(): MockDb {
     rooms: structuredClone(seedRooms),
     messages: structuredClone(seedMessages),
     notifications: structuredClone(seedNotifications),
+    results: structuredClone(seedResults),
   };
 }
 

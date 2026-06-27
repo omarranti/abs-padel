@@ -1,7 +1,7 @@
 import type {
   Booking, ChatMessage, ChatRoom, Coach, CourtSlot, LoyaltyAccount,
   AppNotification, OpenMatch, Player, RankingHistoryRow, Result, Role,
-  Session, Tournament, Venue, ID,
+  Session, Tournament, Venue, ID, MatchResult,
 } from "@/lib/domain/types";
 
 export interface VenueFilter {
@@ -68,4 +68,12 @@ export interface PadelRepository {
   };
   coaching: { list(): Coach[]; get(id: ID): Coach | undefined };
   loyalty: { get(): LoyaltyAccount };
+  results: {
+    pendingFor(userId: ID): MatchResult[];
+    submittedBy(userId: ID): MatchResult[];
+    history(userId: ID): MatchResult[];
+    confirm(id: ID): Promise<Result<MatchResult>>;
+    dispute(id: ID): Promise<Result<MatchResult>>;
+    submit(input: { confirmerId: ID; winnerSide: "submitter" | "confirmer"; score: string; context: string }): Promise<Result<MatchResult>>;
+  };
 }

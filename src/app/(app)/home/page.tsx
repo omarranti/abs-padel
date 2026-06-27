@@ -20,6 +20,7 @@ export default function HomePage() {
   const nextBooking = repo.bookings.listForUser(YOU_ID).filter((b) => b.status === "confirmed")[0];
   const matches = repo.matches.list().filter((m) => m.status === "open").slice(0, 3);
   const yourPos = repo.rankings.leaderboard().findIndex((p) => p.id === YOU_ID) + 1;
+  const pendingResults = repo.results.pendingFor(YOU_ID).length;
 
   const quick = [
     { href: "/courts", label: "Book a court", icon: Icons.court },
@@ -40,6 +41,14 @@ export default function HomePage() {
           <p className="mt-2 text-sm text-muted tabular">UAE #{yourPos} · {you.rankingPoints.toLocaleString()} pts · ready to play</p>
         </div>
       </div>
+
+      {pendingResults > 0 && (
+        <Link href="/results" className="animate-fade-up flex items-center gap-3 rounded-xl bg-warning/10 p-4 ring-1 ring-warning/30 transition-colors hover:bg-warning/15">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-warning/15 text-warning">!</span>
+          <p className="flex-1 text-sm"><span className="font-medium">{pendingResults} result{pendingResults > 1 ? "s" : ""} to confirm</span><span className="text-muted"> — agree the score so it counts toward your rating.</span></p>
+          <span className="text-warning">→</span>
+        </Link>
+      )}
 
       {/* quick actions */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
