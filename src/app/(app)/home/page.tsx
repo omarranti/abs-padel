@@ -4,6 +4,7 @@ import { repo } from "@/lib/data";
 import { MatchCard } from "@/components/domain/MatchCard";
 import { Eyebrow } from "@/components/ui/Card";
 import { RankBadge } from "@/components/ui/RankBadge";
+import { rankToLevel07 } from "@/lib/domain/types";
 import { Avatar } from "@/components/ui/Misc";
 import { formatGulfDate, formatGulfTime } from "@/lib/format";
 import { useT } from "@/stores/locale";
@@ -76,7 +77,7 @@ export default function HomePage() {
           <div className="mt-3 flex items-center gap-4">
             <Avatar src={you.avatarUrl} alt={you.name} size={48} />
             <div className="flex-1">
-              <div className="flex items-center gap-2"><RankBadge level={you.level} /><span className="text-xs text-muted">UAE #{yourPos}</span></div>
+              <div className="flex items-center gap-2"><RankBadge level={you.level} /><span className="text-xs text-muted tabular">Lvl {rankToLevel07(you.level).toFixed(1)} · UAE #{yourPos}</span></div>
               <p className="font-[family-name:var(--font-display)] text-2xl font-semibold text-teal tabular">{you.rankingPoints.toLocaleString()} <span className="text-sm text-muted">{t("rankings.points")}</span></p>
             </div>
           </div>

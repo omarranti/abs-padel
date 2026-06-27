@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { repo } from "@/lib/data";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Eyebrow } from "@/components/ui/Card";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { Avatar } from "@/components/ui/Misc";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +11,7 @@ import { useToast } from "@/stores/toast";
 import { useLocaleStore } from "@/stores/locale";
 import { YOU_ID } from "@/lib/data/seed/players";
 import { formatGulfDate } from "@/lib/format";
+import { rankToLevel07, reliabilityFor } from "@/lib/domain/types";
 import { cn } from "@/lib/cn";
 
 export default function ProfilePage() {
@@ -32,6 +34,26 @@ export default function ProfilePage() {
           <div className="flex items-center gap-2"><RankBadge level={you.level} /><span className="text-sm text-muted">{you.nationality} UAE #{yourPos}</span></div>
           <p className="mt-1 text-sm text-muted">Member since 2024</p>
         </div>
+      </div>
+
+      {/* 0–7 skill level (market-standard, self-placement) */}
+      <div className="mb-3 rounded-2xl card-surface p-5">
+        <div className="flex items-end justify-between">
+          <div>
+            <Eyebrow>Skill level</Eyebrow>
+            <p className="font-[family-name:var(--font-display)] text-3xl font-semibold tabular">
+              {rankToLevel07(you.level).toFixed(2)}<span className="text-base text-muted"> / 7.0</span>
+            </p>
+          </div>
+          <p className="text-sm text-muted tabular">{reliabilityFor(you.peerRatingCount)}% reliable</p>
+        </div>
+        {/* 0–7 meter */}
+        <div className="relative mt-3 h-2 rounded-full bg-white/5">
+          <div className="absolute inset-y-0 start-0 rounded-full bg-gradient-to-r from-blue to-teal" style={{ width: `${(rankToLevel07(you.level) / 7) * 100}%` }} />
+          <div className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal ring-2 ring-bg" style={{ insetInlineStart: `${(rankToLevel07(you.level) / 7) * 100}%` }} />
+        </div>
+        <div className="mt-1.5 flex justify-between text-[10px] text-faint"><span>Beginner</span><span>Intermediate</span><span>Competition</span><span>Pro</span></div>
+        <p className="mt-2 text-xs text-muted">Comparable to the 0–7 scale you know from other apps, so you can place yourself instantly. Earned from confirmed match results.</p>
       </div>
 
       {/* dual rating */}

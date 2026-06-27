@@ -37,6 +37,21 @@ export function rankBand(level: RankLevel): "open" | "d" | "c" | "b" | "a" {
   return level[0] as "d" | "c" | "b" | "a";
 }
 
+/**
+ * Playtomic-comparable 0.0–7.0 level. We keep the A+→Open ladder for tournament
+ * ranking, but expose a 0–7 so players can self-place against the market standard.
+ */
+export const RANK_TO_LEVEL07: Record<RankLevel, number> = {
+  open: 1.0, d_minus: 1.5, d: 2.0, d_plus: 2.5,
+  c_minus: 3.0, c: 3.5, c_plus: 4.0,
+  b_minus: 4.5, b: 5.0, b_plus: 5.5,
+  a_minus: 6.0, a: 6.5, a_plus: 7.0,
+};
+export const rankToLevel07 = (level: RankLevel) => RANK_TO_LEVEL07[level];
+
+/** Confidence the rating is accurate — grows with rated matches (caps at 95%). */
+export const reliabilityFor = (ratedMatches: number) => Math.min(95, 45 + ratedMatches * 2);
+
 export type Surface = "glass" | "panoramic" | "hardcourt";
 export type BookingStatus = "confirmed" | "cancelled" | "completed" | "no_show";
 export type MatchStatus = "open" | "full" | "completed" | "cancelled";

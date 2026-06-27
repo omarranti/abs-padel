@@ -3,6 +3,7 @@ import Link from "next/link";
 import { repo } from "@/lib/data";
 import { RANK_LABEL } from "@/lib/domain/types";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/RankBadge";
 import { formatAED, formatGulfDate } from "@/lib/format";
 import { useT } from "@/stores/locale";
@@ -14,7 +15,22 @@ export default function TournamentsPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader eyebrow="ABS Padel" title={t("nav.tournaments")} subtitle="Compete, earn ranking points, win the pot" />
+      <PageHeader
+        eyebrow="ABS Padel"
+        title={t("nav.tournaments")}
+        subtitle="Compete, earn ranking points, win the pot"
+        action={<Link href="/tournaments/play"><Button size="sm" variant="secondary">Run an Americano</Button></Link>}
+      />
+
+      <Link href="/tournaments/play" className="mb-5 flex items-center gap-4 overflow-hidden rounded-2xl glass p-5 transition-colors hover:border-teal/30">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-teal/15 text-2xl">🎯</span>
+        <div className="flex-1">
+          <p className="font-[family-name:var(--font-display)] font-semibold">Social play · Americano & Mexicano</p>
+          <p className="text-sm text-muted">Rotate partners, bank points, follow the live board. 4 or 8 players.</p>
+        </div>
+        <span className="text-teal">→</span>
+      </Link>
+
       <div className="grid gap-4 sm:grid-cols-2">
         {tournaments.map((tr, i) => (
           <div key={tr.id} className="animate-fade-up" style={{ animationDelay: `${i * 50}ms` }}>
