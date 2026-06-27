@@ -52,9 +52,9 @@ const liveBracket: BracketMatch[] = [
 ];
 
 export const seedTournaments: Tournament[] = [
-  { id: "t1", name: "ABS Winter Open", venueId: "v4", venueName: "ABS Padel — Business Bay", level: "b", status: "upcoming", startsAt: dubaiISO(6, 9), registrationClosesAt: dubaiISO(4, 23), entryFee: AED(150), prizePool: AED(8000), maxPlayers: 16, registered: ["p2", "p3", "p4", "p6", "p9", "p13"], featured: true },
-  { id: "t2", name: "Sports City Cup", venueId: "v1", venueName: "ABS Padel — Dubai Sports City", level: "c", status: "live", startsAt: dubaiISO(0, 10), registrationClosesAt: weeksAgoISO(0.2), entryFee: AED(120), prizePool: AED(5000), maxPlayers: 8, registered: ["p1", "p11", "p9", "p7", "p4", "p14", "p13", "p8"], bracket: liveBracket },
-  { id: "t3", name: "Marina Masters A", venueId: "v5", venueName: "ABS Padel — Dubai Marina", level: "a", status: "upcoming", startsAt: dubaiISO(13, 9), registrationClosesAt: dubaiISO(11, 23), entryFee: AED(250), prizePool: AED(20000), maxPlayers: 16, registered: ["p2", "p3", "p5"] },
+  { id: "t1", name: "ABS Winter Open", venueId: "v4", venueName: "ABS Padel — Business Bay", level: "b", status: "upcoming", startsAt: dubaiISO(6, 9), registrationClosesAt: dubaiISO(4, 23), entryFee: AED(150), prizePool: AED(8000), maxPlayers: 6, registered: ["p2", "p3", "p4", "p6", "p9", "p13"], waitlist: ["p7", "p8"], featured: true },
+  { id: "t2", name: "Sports City Cup", venueId: "v1", venueName: "ABS Padel — Dubai Sports City", level: "c", status: "live", startsAt: dubaiISO(0, 10), registrationClosesAt: weeksAgoISO(0.2), entryFee: AED(120), prizePool: AED(5000), maxPlayers: 8, registered: ["p1", "p11", "p9", "p7", "p4", "p14", "p13", "p8"], waitlist: [], bracket: liveBracket },
+  { id: "t3", name: "Marina Masters A", venueId: "v5", venueName: "ABS Padel — Dubai Marina", level: "a", status: "upcoming", startsAt: dubaiISO(13, 9), registrationClosesAt: dubaiISO(11, 23), entryFee: AED(250), prizePool: AED(20000), maxPlayers: 16, registered: ["p2", "p3", "p5"], waitlist: [] },
 ];
 
 // Ranking history for "you" — includes a near-expired and an already-expired row.

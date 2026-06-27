@@ -139,6 +139,15 @@ export function createMockRepository(): PadelRepository {
         t.registered.push(userId);
         return ok(clone(t));
       },
+      async joinWaitlist(id, userId) {
+        await sleep();
+        const t = mockDb.tournaments.find((x) => x.id === id);
+        if (!t) return err("Tournament not found");
+        if (t.registered.includes(userId)) return err("You're already registered");
+        if (t.waitlist.includes(userId)) return ok({ tournament: clone(t), position: t.waitlist.indexOf(userId) + 1 });
+        t.waitlist.push(userId);
+        return ok({ tournament: clone(t), position: t.waitlist.length });
+      },
       async reportResult(tournamentId, matchId, winner) {
         await sleep();
         const t = mockDb.tournaments.find((x) => x.id === tournamentId);

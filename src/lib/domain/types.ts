@@ -160,6 +160,7 @@ export interface Tournament {
   prizePool: Fils;
   maxPlayers: number;
   registered: ID[];
+  waitlist: ID[];
   featured?: boolean;
   bracket?: BracketMatch[];
 }

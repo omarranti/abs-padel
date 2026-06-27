@@ -23,6 +23,17 @@ export default function TournamentPage() {
 
   if (!tr) return <p className="text-muted">Tournament not found.</p>;
   const registered = tr.registered.includes(YOU_ID);
+  const full = tr.registered.length >= tr.maxPlayers;
+  const onWaitlist = tr.waitlist.includes(YOU_ID);
+
+  async function joinWaitlist() {
+    setLoading(true);
+    const res = await repo.tournaments.joinWaitlist(tr!.id, YOU_ID);
+    setLoading(false);
+    if (!res.ok) return push(res.error, "error");
+    setTr(res.data.tournament);
+    push(`You're #${res.data.position} on the waitlist — we'll notify you if a spot opens`, "success");
+  }
 
   // your live, unfinished bracket match
   const yourMatch = tr.bracket?.find((m) => (m.playerA === YOU_ID || m.playerB === YOU_ID) && !m.winner);
@@ -87,6 +98,18 @@ export default function TournamentPage() {
         </div>
       ) : registered ? (
         <Button full variant="secondary" disabled>You're registered ✓</Button>
+      ) : onWaitlist ? (
+        <div className="rounded-2xl card-surface p-4 text-center">
+          <p className="text-sm font-medium">You're #{tr.waitlist.indexOf(YOU_ID) + 1} on the waitlist</p>
+          <p className="mt-1 text-xs text-muted">We'll notify you the moment a spot opens.</p>
+        </div>
+      ) : full ? (
+        <div className="space-y-2">
+          <p className="text-center text-sm text-muted">Tournament full · {tr.waitlist.length} on the waitlist</p>
+          <Button full size="lg" variant="secondary" onClick={joinWaitlist} disabled={loading}>
+            {loading ? "Joining…" : "Join the waitlist"}
+          </Button>
+        </div>
       ) : (
         <Button full size="lg" onClick={register} disabled={loading}>
           {loading ? "Registering…" : `Register · ${formatAED(tr.entryFee, locale)}`}

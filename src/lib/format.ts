@@ -31,6 +31,14 @@ export function formatGulfDate(iso: string, locale: Locale = "en"): string {
   }).format(new Date(iso));
 }
 
+/** Cancellation refund tier by time-to-start (>24h full, 2-24h 50%, <2h none). */
+export function refundTier(startISO: string): { label: string; pct: number } {
+  const hrs = (new Date(startISO).getTime() - Date.now()) / 3600000;
+  if (hrs >= 24) return { label: "Full refund", pct: 100 };
+  if (hrs >= 2) return { label: "50% refund", pct: 50 };
+  return { label: "No refund", pct: 0 };
+}
+
 /** "in 2h", "3d ago" style relative label. */
 export function relativeTime(iso: string, locale: Locale = "en"): string {
   const diffMs = new Date(iso).getTime() - Date.now();

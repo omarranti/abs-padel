@@ -47,6 +47,7 @@ export interface PadelRepository {
     list(): Tournament[];
     get(id: ID): Tournament | undefined;
     register(id: ID, userId: ID): Promise<Result<Tournament>>;
+    joinWaitlist(id: ID, userId: ID): Promise<Result<{ tournament: Tournament; position: number }>>;
     /** Report the result of your live bracket match -> awards points, advances. */
     reportResult(tournamentId: ID, matchId: ID, winner: ID): Promise<Result<{ tournament: Tournament; awarded: number }>>;
   };
