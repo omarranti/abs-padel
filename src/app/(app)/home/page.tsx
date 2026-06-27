@@ -10,6 +10,7 @@ import { useT } from "@/stores/locale";
 import { useSession } from "@/stores/session";
 import { YOU_ID } from "@/lib/data/seed/players";
 import { Icons } from "@/components/chrome/icons";
+import { PadelCourt } from "@/components/brand/PadelCourt";
 
 export default function HomePage() {
   const { locale, t } = useT();
@@ -28,9 +29,15 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-7">
-      <div className="animate-fade-up">
-        <Eyebrow>{t("home.greeting")}</Eyebrow>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">{you.name} 👋</h1>
+      <div className="animate-fade-up relative overflow-hidden rounded-2xl glass p-6 md:p-8">
+        <div className="pointer-events-none absolute -end-12 -top-8 hidden w-80 opacity-25 sm:block">
+          <PadelCourt glow />
+        </div>
+        <div className="relative">
+          <Eyebrow>{t("home.greeting")}</Eyebrow>
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">{you.name} 👋</h1>
+          <p className="mt-2 text-sm text-muted tabular">UAE #{yourPos} · {you.rankingPoints.toLocaleString()} pts · ready to play</p>
+        </div>
       </div>
 
       {/* quick actions */}

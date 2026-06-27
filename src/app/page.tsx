@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { Intro } from "@/components/brand/Intro";
+import { PadelCourt } from "@/components/brand/PadelCourt";
 
 const features = [
   { t: "Real availability", d: "Live court inventory across Dubai. No stale slots, no double-booking." },
@@ -10,8 +12,9 @@ const features = [
 
 export default function Landing() {
   return (
-    <main className="relative mx-auto min-h-dvh max-w-6xl px-5 py-6">
-      <header className="flex items-center justify-between">
+    <main className="relative mx-auto min-h-dvh max-w-6xl overflow-hidden px-5 py-6">
+      <Intro />
+      <header className="relative z-10 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/15 font-[family-name:var(--font-display)] text-sm font-bold text-teal">AP</span>
           <span className="font-[family-name:var(--font-display)] font-semibold">ABS Padel</span>
@@ -21,6 +24,11 @@ export default function Landing() {
 
       <section className="relative flex flex-col items-center justify-center py-20 text-center md:py-28">
         <div className="pointer-events-none absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-teal/15 blur-[120px]" />
+        {/* signature court behind the hero */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-0 mx-auto w-[min(92vw,720px)] -translate-y-1/2 opacity-20">
+          <PadelCourt className="w-full" glow />
+        </div>
+        <div className="relative z-10 flex flex-col items-center">
         <p className="animate-fade-up mb-4 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs text-muted">
           <span className="h-1.5 w-1.5 rounded-full bg-teal animate-[floodlight_2.7s_ease-in-out_infinite]" /> Now live across Dubai
         </p>
@@ -33,6 +41,7 @@ export default function Landing() {
         <div className="animate-fade-up mt-9 flex gap-3" style={{ animationDelay: "180ms" }}>
           <Link href="/home"><Button size="lg">Open ABS Padel</Button></Link>
           <Link href="/courts"><Button size="lg" variant="secondary">Find a court</Button></Link>
+        </div>
         </div>
       </section>
 

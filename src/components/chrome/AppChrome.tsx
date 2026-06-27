@@ -9,6 +9,7 @@ import { useLocaleStore } from "@/stores/locale";
 import { useSession } from "@/stores/session";
 import { Avatar } from "@/components/ui/Misc";
 import { Toaster } from "@/components/ui/Toaster";
+import { AmbientCourt } from "./AmbientCourt";
 
 function Logo() {
   return (
@@ -51,6 +52,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-7xl">
+      <AmbientCourt />
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-1 border-e border-line/60 px-4 py-6 md:flex">
         <div className="px-2 pb-6"><Logo /></div>
