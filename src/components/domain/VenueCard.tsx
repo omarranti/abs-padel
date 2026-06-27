@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
 import type { Venue } from "@/lib/domain/types";
 import { formatAED } from "@/lib/format";
 import { useT } from "@/stores/locale";
@@ -12,12 +11,8 @@ export function VenueCard({ venue, index = 0 }: { venue: Venue; index?: number }
   const from = Math.min(...venue.courts.map((c) => c.pricePerHour));
   const available = venue.courts.length * 4; // illustrative open slots
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <Link href={`/courts/${venue.id}`} className="group block overflow-hidden rounded-xl card-surface">
+    <div className="animate-fade-up" style={{ animationDelay: `${index * 50}ms` }}>
+      <Link href={`/courts/${venue.id}`} className="group block overflow-hidden rounded-xl card-surface transition-colors hover:border-teal/30">
         <div className="relative h-40 overflow-hidden">
           <Image src={venue.coverUrl} alt={venue.name} fill unoptimized className="object-cover transition-transform duration-500 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
@@ -46,6 +41,6 @@ export function VenueCard({ venue, index = 0 }: { venue: Venue; index?: number }
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }

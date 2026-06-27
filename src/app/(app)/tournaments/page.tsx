@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { repo } from "@/lib/data";
 import { RANK_LABEL } from "@/lib/domain/types";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -18,7 +17,7 @@ export default function TournamentsPage() {
       <PageHeader eyebrow="ABS Padel" title={t("nav.tournaments")} subtitle="Compete, earn ranking points, win the pot" />
       <div className="grid gap-4 sm:grid-cols-2">
         {tournaments.map((tr, i) => (
-          <motion.div key={tr.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}>
+          <div key={tr.id} className="animate-fade-up" style={{ animationDelay: `${i * 50}ms` }}>
             <Link href={`/tournaments/${tr.id}`} className="block overflow-hidden rounded-xl card-surface p-5 transition-colors hover:border-teal/30">
               <div className="mb-3 flex items-center justify-between">
                 <Badge tone={statusTone[tr.status]}>{tr.status === "live" ? "● Live" : tr.status}</Badge>
@@ -42,7 +41,7 @@ export default function TournamentsPage() {
                 </div>
               </div>
             </Link>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

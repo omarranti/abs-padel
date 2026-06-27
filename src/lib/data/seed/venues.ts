@@ -34,7 +34,7 @@ export const venues: Venue[] = [
   },
   {
     id: "v5", name: "ABS Padel — Dubai Marina", area: "Dubai Marina",
-    lat: 25.080, lng: 55.140, coverUrl: cover("photo-1568378283367-8f5b6d3e6b4f"),
+    lat: 25.080, lng: 55.140, coverUrl: cover("photo-1521412644187-c49fa049e84d"),
     rating: 4.7, ratingCount: 276, amenities: ["Café", "Lockers", "Parking"], distanceKm: 6.3,
     courts: [court("v5c1", "Marina 1", "panoramic", false, 190), court("v5c2", "Marina 2", "panoramic", false, 190)],
   },

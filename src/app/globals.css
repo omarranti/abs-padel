@@ -88,19 +88,29 @@ body {
 
 [dir="rtl"] body { font-family: var(--font-arabic); }
 
-/* glass surface */
+/* Quiet structure: borders found only when looked for. */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-teal) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+::selection { background: color-mix(in srgb, var(--color-teal) 35%, transparent); color: #fff; }
+
+/* glass surface — elevated, premium moments only (one layered shadow) */
 @utility glass {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 40px -12px rgba(0, 0, 0, 0.55);
 }
 
+/* card-surface — content surfaces. Whisper-quiet elevation via lightness, hairline border. */
 @utility card-surface {
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
   border-radius: var(--radius-lg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
 }
 
 @utility tabular {
@@ -109,7 +119,8 @@ body {
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 999px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-line) 80%, transparent); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-faint); }
 ::-webkit-scrollbar-track { background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {

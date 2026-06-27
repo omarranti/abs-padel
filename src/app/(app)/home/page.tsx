@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { repo } from "@/lib/data";
 import { MatchCard } from "@/components/domain/MatchCard";
 import { Eyebrow } from "@/components/ui/Card";
@@ -29,22 +28,22 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-7">
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ ease: [0.22, 1, 0.36, 1] }}>
+      <div className="animate-fade-up">
         <Eyebrow>{t("home.greeting")}</Eyebrow>
         <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">{you.name} 👋</h1>
-      </motion.div>
+      </div>
 
       {/* quick actions */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {quick.map((q, i) => {
           const Icon = q.icon;
           return (
-            <motion.div key={q.href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+            <div key={q.href} className="animate-fade-up" style={{ animationDelay: `${i * 50}ms` }}>
               <Link href={q.href} className="flex flex-col items-start gap-3 rounded-xl card-surface p-4 transition-colors hover:border-teal/30">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal/12 text-teal"><Icon className="h-5 w-5" /></span>
                 <span className="text-sm font-medium">{q.label}</span>
               </Link>
-            </motion.div>
+            </div>
           );
         })}
       </div>

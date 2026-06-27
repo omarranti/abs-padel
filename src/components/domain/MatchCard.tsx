@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { motion } from "motion/react";
 import type { OpenMatch } from "@/lib/domain/types";
 import { RANK_LABEL } from "@/lib/domain/types";
 import { formatAED, formatGulfDate, formatGulfTime } from "@/lib/format";
@@ -13,11 +12,7 @@ export function MatchCard({ match, index = 0 }: { match: OpenMatch; index?: numb
   const { locale, t } = useT();
   const spotsLeft = match.slotsTotal - match.players.length;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className="animate-fade-up" style={{ animationDelay: `${index * 50}ms` }}>
       <Link href={`/matches/${match.id}`} className="flex items-center gap-4 rounded-xl card-surface p-4 transition-colors hover:border-teal/30">
         <CountRing filled={match.players.length} total={match.slotsTotal} />
         <div className="min-w-0 flex-1">
@@ -42,6 +37,6 @@ export function MatchCard({ match, index = 0 }: { match: OpenMatch; index?: numb
           <p className="text-sm font-semibold tabular">{match.entryFee === 0 ? "Free" : formatAED(match.entryFee, locale)}</p>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
